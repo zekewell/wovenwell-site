@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wovenwell</title>
+<meta name="claude:search" content="A minimal one-screen holding page for Wovenwell, a strategic advisory firm. It shows the woven double W logo and wordmark, a one-line description between woven brackets, a short paragraph and an email contact. It is a slate blue page with sage and cream accents in Playfair Display, like a simple coming-soon or business card website.">
+<meta name="description" content="Wovenwell: strategic advisory and trusted networks for founders, executives, and service provider leaders. Salt Lake City.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--slate:#3A5472;--sage:#7FA08A;--sage-lt:#A9C7B2;--cream:#F6F1E7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--slate);color:var(--cream);font:17px/1.6 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 24px 40px}
+.box{max-width:720px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:30px}
+.lock{display:flex;align-items:center;gap:18px}
+.lock svg{width:clamp(64px,11vw,100px);height:auto;flex:none}
+.wm{display:flex;flex-direction:column}
+.word{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(44px,8vw,76px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.word span{font-weight:400;color:var(--sage-lt)}
+.rule{display:flex;flex-direction:column;gap:2px}
+.rule i{display:block;height:5px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--cream) 0 16px,transparent 16px 33px)}
+.rule i+i{background:repeating-linear-gradient(90deg,transparent 0 16px,var(--sage-lt) 16px 33px)}
+.tag{display:flex;align-items:center;gap:12px;margin:0;font-size:clamp(17px,2.2vw,21px);line-height:1.45}
+.tag svg{flex:none;width:22px;height:58px}
+.lede{margin:0;color:#DDE4EB;max-width:56ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--sage-lt);color:#1E2D40;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+a:focus-visible{outline:3px solid var(--sage-lt);outline-offset:3px}
+.mail{font-size:15px;color:#DDE4EB;margin-top:-14px}
+footer{padding:22px 24px 28px;text-align:center;font-size:14px;color:#C9D3DD}
+.thread{display:flex;flex-direction:column;gap:4px}
+.thread i{display:block;height:7px;background:repeating-linear-gradient(90deg,var(--cream) 0 28px,transparent 28px 56px);opacity:.85}
+.thread i+i{background:repeating-linear-gradient(90deg,transparent 0 28px,var(--sage) 28px 56px);opacity:1}
+@media(max-width:520px){.lock{flex-direction:column;gap:14px}.tag svg{width:16px;height:44px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="box">
+    <div class="lock">
+      <svg class="m" viewBox="0 0 100 100" role="img" aria-label="Wovenwell woven double W mark"></svg>
+      <div class="wm">
+        <div class="word">Woven<span>Well</span></div>
+      </div>
+    </div>
+    <p class="tag"><svg class="br" viewBox="0 0 34 90" aria-hidden="true"></svg><span>Strategic advisory and trusted networks for founders, executives, and service provider leaders.</span><svg class="br" viewBox="0 0 34 90" aria-hidden="true"></svg></p>
+    <p class="lede">We pair clear strategic thinking with introductions to the right experts, so leaders can grow with confidence.</p>
+    <a class="btn" href="mailto:maxwell@wovenwell.co">Start a conversation</a>
+    <p class="mail">maxwell@wovenwell.co</p>
+  </div>
+</main>
+<footer>© <span id="yr">2026</span> WovenWell, LLC · Salt Lake City, Utah</footer>
+<div class="thread" aria-hidden="true"><i></i><i></i></div>
+<script>
+{
+  const bg='#3A5472',c1='#F6F1E7',c2='#A9C7B2';
+  const P=[[17.32,37.69,25.68,62.31,17,36.74,26,63.26,0],[36.32,37.69,44.68,62.31,36,36.74,45,63.26,1],[55.32,37.69,63.68,62.31,55,36.74,64,63.26,0],[74.32,37.69,82.68,62.31,74,36.74,83,63.26,1]];
+  const B=[[11.5,22.5,10.71,23.29,0],[39.5,50.5,38.71,51.29,1],[67.5,78.5,66.71,79.29,0]];
+  const g='<g fill="none" stroke-linejoin="round" stroke-linecap="round">';
+  document.querySelectorAll('.m').forEach(s=>s.innerHTML=g+'<polyline points="12,22 31,78 50,22 69,78 88,22" stroke="'+c1+'" stroke-width="6"/><polyline points="12,78 31,22 50,78 69,22 88,78" stroke="'+c2+'" stroke-width="6"/></g><g fill="none" stroke-linecap="butt">'+P.map(([a,b,c,d,e,f,h,j,k])=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+bg+'" stroke-width="9"/><line x1="'+e+'" y1="'+f+'" x2="'+h+'" y2="'+j+'" stroke="'+(k?c2:c1)+'" stroke-width="6"/>').join('')+'</g>');
+  document.querySelectorAll('.br').forEach(s=>s.innerHTML=g+'<polyline points="6,3 28,31 6,59 28,87" stroke="'+c1+'" stroke-width="6"/><polyline points="28,3 6,31 28,59 6,87" stroke="'+c2+'" stroke-width="6"/></g><g fill="none" stroke-linecap="butt">'+B.map(([a,b,c,d,k])=>'<line x1="12.68" y1="'+a+'" x2="21.32" y2="'+b+'" stroke="'+bg+'" stroke-width="9"/><line x1="12.06" y1="'+c+'" x2="21.94" y2="'+d+'" stroke="'+(k?c2:c1)+'" stroke-width="6"/>').join('')+'</g>');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
